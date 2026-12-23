@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "typegpt_light"
-version = "0.0.5"
+version = "0.0.6"
 description = "TypeGPT Light is a reduced version of TypeGPT that uses OpenAI's built-in structured output, but keeps some nice architecture features of TypeGPT."
 readme = "README.md"
 requires-python = ">=3.10"

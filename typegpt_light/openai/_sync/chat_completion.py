@@ -47,6 +47,7 @@ class TypeChatCompletion(resources.chat.Completions, BaseChatCompletions):
         top_p: float | None | NotGiven = NOT_GIVEN,
         user: str | NotGiven = NOT_GIVEN,
         timeout: float | None | NotGiven = NOT_GIVEN,
+        reasoning_effort: ReasoningEffort | NotGiven = NOT_GIVEN,
     ) -> str:
         raw_model: OpenAIChatModel | str
         if isinstance(model, AzureChatModel):
@@ -82,6 +83,7 @@ class TypeChatCompletion(resources.chat.Completions, BaseChatCompletions):
                 top_p=top_p,
                 user=user,
                 timeout=timeout,
+                reasoning_effort=reasoning_effort,
             )
 
             if is_azure and result.choices[0].finish_reason == "content_filter":

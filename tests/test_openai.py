@@ -1,18 +1,23 @@
 import os
 import sys
+from typing import get_args
 
 myPath = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, myPath + "/../")
 
 
 from typegpt_light.openai import AsyncTypeOpenAI, OpenAIChatModel, UnsafeModel
+from typegpt_light.openai.views import OpenAIStructuredOutputChatModel
 
 
 class TestOpenAIChatCompletion:
 
+    def test_luna_supports_structured_output(self):
+        assert "gpt-6-luna" in get_args(OpenAIStructuredOutputChatModel)
+
     def test_max_token_counter(self):
         # check if test covers all models (increase if new models are added)
-        assert len(OpenAIChatModel.__args__) == 43  #  type: ignore
+        assert len(get_args(OpenAIChatModel)) == 44
 
         client = AsyncTypeOpenAI(api_key="mock")
 
@@ -59,6 +64,7 @@ class TestOpenAIChatCompletion:
         assert client.chat.completions.max_tokens_of_model("gpt-5-mini-2025-08-07") == 400_000
         assert client.chat.completions.max_tokens_of_model("gpt-5-nano") == 400_000
         assert client.chat.completions.max_tokens_of_model("gpt-5-nano-2025-08-07") == 400_000
+        assert client.chat.completions.max_tokens_of_model("gpt-6-luna") == 1_050_000
 
         # "unsafe" models
 

@@ -19,6 +19,7 @@ OpenAIStructuredOutputChatModel = Literal[
     "gpt-5-mini-2025-08-07",
     "gpt-5-nano",  # gpt-5 nano
     "gpt-5-nano-2025-08-07",
+    "gpt-6-luna",
     "o1",  # o1
     "o1-2024-12-17",
     "o3-mini",  # o3 mini
@@ -64,6 +65,7 @@ OpenAIChatModel = Literal[
     "gpt-5-mini-2025-08-07",
     "gpt-5-nano",  # gpt-5 nano
     "gpt-5-nano-2025-08-07",
+    "gpt-6-luna",
     "o1",  # o1
     "o1-2024-12-17",
     "o1-mini",  # o1 mini
