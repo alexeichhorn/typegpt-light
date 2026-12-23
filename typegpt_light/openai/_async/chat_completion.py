@@ -34,7 +34,7 @@ class AsyncTypeChatCompletion(resources.chat.AsyncCompletions, BaseChatCompletio
         function_call: completion_create_params.FunctionCall | NotGiven = NOT_GIVEN,
         functions: list[completion_create_params.Function] | NotGiven = NOT_GIVEN,
         logit_bias: dict[str, int] | None | NotGiven = NOT_GIVEN,  # [-100, 100]
-        max_tokens: int | NotGiven = 1000,
+        max_tokens: int | NotGiven = NOT_GIVEN,
         n: int | None | NotGiven = NOT_GIVEN,
         presence_penalty: float | None | NotGiven = NOT_GIVEN,  # [-2, 2]
         response_format: completion_create_params.ResponseFormat | NotGiven = NOT_GIVEN,
@@ -47,6 +47,8 @@ class AsyncTypeChatCompletion(resources.chat.AsyncCompletions, BaseChatCompletio
         top_p: float | None | NotGiven = NOT_GIVEN,
         user: str | NotGiven = NOT_GIVEN,
         timeout: float | None | NotGiven = NOT_GIVEN,
+        reasoning_effort: ReasoningEffort | NotGiven = NOT_GIVEN,
+        max_completion_tokens: int | None | NotGiven = NOT_GIVEN,
     ) -> str:
         raw_model: OpenAIChatModel | str
         if isinstance(model, AzureChatModel):
@@ -59,6 +61,13 @@ class AsyncTypeChatCompletion(resources.chat.AsyncCompletions, BaseChatCompletio
             raw_model = model
             is_azure = False
 
+        if max_tokens is NOT_GIVEN and max_completion_tokens is NOT_GIVEN:
+            base_model = model.base_model if isinstance(model, AzureChatModel) else raw_model
+            if base_model == "gpt-6-luna":
+                max_completion_tokens = 1000
+            else:
+                max_tokens = 1000
+
         try:
             result = await self.create(
                 model=raw_model,
@@ -68,6 +77,7 @@ class AsyncTypeChatCompletion(resources.chat.AsyncCompletions, BaseChatCompletio
                 functions=functions,
                 logit_bias=logit_bias,
                 max_tokens=max_tokens,
+                max_completion_tokens=max_completion_tokens,
                 n=n,
                 presence_penalty=presence_penalty,
                 response_format=response_format,
@@ -81,6 +91,7 @@ class AsyncTypeChatCompletion(resources.chat.AsyncCompletions, BaseChatCompletio
                 top_p=top_p,
                 user=user,
                 timeout=timeout,
+                reasoning_effort=reasoning_effort,
             )
 
             if is_azure and result.choices[0].finish_reason == "content_filter":

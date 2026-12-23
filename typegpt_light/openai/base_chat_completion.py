@@ -50,6 +50,8 @@ class BaseChatCompletions:
                 return 200_000
             case "gpt-5" | "gpt-5-2025-08-07" | "gpt-5-mini" | "gpt-5-mini-2025-08-07" | "gpt-5-nano" | "gpt-5-nano-2025-08-07":
                 return 400_000
+            case "gpt-6-luna":
+                return 1_050_000
 
         return 128_000  # fallback to 128k tokens
 
